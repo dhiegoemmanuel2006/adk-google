@@ -39,6 +39,7 @@ Um chatbot baseado em **Workflow Agents** do Google ADK (`SequentialAgent` / `Pa
 
 ## Documentação e Diretrizes
 
+- [`docs/como-rodar.md`](./docs/como-rodar.md) — Guia passo a passo de instalação, configuração do `.env`, execução do ADK, monitor diário e testes.
 - [`AGENTS.md`](./AGENTS.md) — Arquitetura, estrutura de pastas obrigatória, convenções de código e regras de avaliação.
 - [`docs/criterios-de-aceitacao.md`](./docs/criterios-de-aceitacao.md) — Critérios de aceitação funcionais (CA-01 a CA-05) que orientam o dataset de avaliação.
 
