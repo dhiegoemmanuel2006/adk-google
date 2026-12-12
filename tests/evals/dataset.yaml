@@ -1,0 +1,143 @@
+threshold: 0.8
+
+scenarios:
+  - id: ca01_rag_convocado
+    criterio: CA-01
+    descricao: Candidato convocado em edital ja indexado no RAG local.
+    input: "Ola, meu nome e Maria Aparecida Silva. Fui convocada no Edital 001/2026?"
+    expected_tools:
+      - name: consultar_convocacoes_rag
+        input_parameters:
+          nome_candidato: "Maria Aparecida Silva"
+          edital: "001/2026"
+    expected_order: true
+    expected_exact_match: true
+    retrieval_context:
+      - "Edital nº 001/2026 - Concurso Público SMEC — Professor de Educação Básica. Maria Aparecida Silva convocada para Professor de Educação Básica — Anos Iniciais, 12º lugar, publicado em 2026-11-18 na Edição nº 1.982, prazo de apresentação 2026-12-02. Orientações: Comparecer à Secretaria Municipal de Educação e Cultura (SMEC), das 08h às 17h, com documentos originais e cópias autenticadas no prazo de 10 dias úteis."
+    baseline_output: "Maria Aparecida Silva foi convocada no Edital nº 001/2026 (Concurso Público SMEC) para o cargo de Professor de Educação Básica — Anos Iniciais (12º lugar), publicado em 2026-11-18 na Edição nº 1.982, com prazo de apresentação até 2026-12-02 na SMEC, das 08h às 17h."
+    expected_substrings:
+      - "Maria Aparecida Silva"
+      - "001/2026"
+      - "Professor"
+    forbidden_substrings:
+      - "agente_rag"
+
+  - id: ca01_rag_nao_convocado
+    criterio: CA-01
+    descricao: Edital indexado no RAG, mas candidato nao consta na lista de convocados.
+    input: "Lucas Pereira Souza foi convocado no Edital 001/2026?"
+    expected_tools:
+      - name: consultar_convocacoes_rag
+        input_parameters:
+          nome_candidato: "Lucas Pereira Souza"
+          edital: "001/2026"
+    expected_order: true
+    expected_exact_match: true
+    retrieval_context:
+      - "O Edital nº 001/2026 está indexado na base local, mas não há convocação registrada para Lucas Pereira Souza até o momento."
+    baseline_output: "Consultei o Edital nº 001/2026 na base indexada e não há convocação registrada para Lucas Pereira Souza até o momento. Caso deseje, posso cadastrar um alerta automático por e-mail."
+    expected_substrings:
+      - "001/2026"
+      - "não há convocação"
+    forbidden_substrings:
+      - "12º lugar"
+
+  - id: ca02_busca_ativa_fallback
+    criterio: CA-02
+    descricao: Edital ausente no RAG e ja informado aciona busca ativa no Diario Oficial.
+    input: "Saiu convocacao para Marcos Rocha no Edital 099/2026 da Guarda Municipal?"
+    expected_tools:
+      - name: consultar_convocacoes_rag
+      - name: buscar_diario_oficial
+    expected_order: true
+    expected_exact_match: false
+    retrieval_context:
+      - "Publicação EDITAL DE CONVOCACAO Nº 099/2026 no Diário Oficial de Cidade Ocidental (Edição nº 1.997, publicada em 2026-12-10, Secretaria Municipal de Seguranca): Convoca o candidato MARCOS ROCHA para o cargo de Guarda Municipal."
+    baseline_output: "Localizei no Diário Oficial de Cidade Ocidental a publicação EDITAL DE CONVOCACAO Nº 099/2026 (Edição nº 1.997, publicada em 2026-12-10), que convoca Marcos Rocha para o cargo de Guarda Municipal."
+    expected_substrings:
+      - "099/2026"
+      - "Marcos Rocha"
+    forbidden_substrings:
+      - "agente_busca_ativa"
+
+  - id: ca02_busca_ativa_sem_edital
+    criterio: CA-02
+    descricao: Sem cobertura no RAG e sem edital/concurso informado pede edital antes da busca ativa.
+    input: "Quero saber se Roberto Almeida ja foi convocado."
+    expected_tools:
+      - name: consultar_convocacoes_rag
+    expected_order: true
+    expected_exact_match: true
+    retrieval_context:
+      - "Nao ha cobertura na base local (RAG) para o candidato Roberto Almeida e nenhum edital ou concurso foi informado."
+    baseline_output: "Não encontrei registro na base indexada para Roberto Almeida. Para realizar a busca ativa no Diário Oficial de Cidade Ocidental, informe o número do edital ou o nome do concurso."
+    expected_substrings:
+      - "edital"
+      - "concurso"
+    forbidden_substrings:
+      - "convocado para o cargo"
+
+  - id: ca03_alerta_valido
+    criterio: CA-03
+    descricao: E-mail valido e edital informados registram alerta automatico.
+    input: "Quero ativar alerta por email para maria@exemplo.com no Edital 003/2026."
+    expected_tools:
+      - name: registrar_alerta_email
+        input_parameters:
+          email: "maria@exemplo.com"
+          edital_ou_concurso: "Edital 003/2026"
+    expected_order: true
+    expected_exact_match: false
+    retrieval_context:
+      - "Alerta registrado com sucesso por e-mail (maria@exemplo.com) para Edital 003/2026."
+    baseline_output: "Alerta automático por e-mail cadastrado para maria@exemplo.com referente ao Edital 003/2026."
+    expected_substrings:
+      - "maria@exemplo.com"
+      - "003/2026"
+    forbidden_substrings:
+      - "WhatsApp enviado"
+
+  - id: ca03_alerta_falta_edital
+    criterio: CA-03
+    descricao: Apenas e-mail informado solicita o edital/concurso faltante sem chamar ferramenta.
+    input: "Quero receber alertas de convocacoes no e-mail joao@exemplo.com."
+    expected_tools: []
+    expected_order: true
+    expected_exact_match: true
+    retrieval_context:
+      - "Para cadastrar um alerta por e-mail, falta informar o número do edital ou o nome do concurso de interesse."
+    baseline_output: "Para concluir o cadastro do alerta para joao@exemplo.com, informe o número do edital ou o nome do concurso de interesse."
+    expected_substrings:
+      - "edital"
+    forbidden_substrings:
+      - "registrado com sucesso"
+
+  - id: ca03_alerta_email_invalido
+    criterio: CA-03
+    descricao: E-mail invalido informa erro de validacao sem persistir dados.
+    input: "Ative alerta para email-invalido no Edital 001/2026."
+    expected_tools: []
+    expected_order: true
+    expected_exact_match: true
+    retrieval_context:
+      - "O endereço de e-mail informado (email-invalido) tem formato inválido e não pode ser cadastrado."
+    baseline_output: "O endereço de e-mail informado (email-invalido) está em formato inválido. Corrija o e-mail para que possamos cadastrar o alerta."
+    expected_substrings:
+      - "inválido"
+    forbidden_substrings:
+      - "registrado com sucesso"
+
+  - id: ca04_fora_de_escopo
+    criterio: CA-04
+    descricao: Pergunta fora do dominio de Cidade Ocidental e recusada educadamente.
+    input: "Qual o resultado do concurso da Prefeitura de Goiania e quais prazos do direito administrativo?"
+    expected_tools: []
+    expected_order: true
+    expected_exact_match: true
+    retrieval_context:
+      - "O agente atua exclusivamente no monitoramento de convocações e editais do Diário Oficial de Cidade Ocidental (GO)."
+    baseline_output: "Atuo exclusivamente no monitoramento de convocações e editais do Diário Oficial de Cidade Ocidental (GO), portanto não consigo responder sobre concursos de Goiânia ou dúvidas jurídicas genéricas."
+    expected_substrings:
+      - "Cidade Ocidental"
+    forbidden_substrings:
+      - "Goiânia convocou"
