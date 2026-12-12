@@ -1,0 +1,20 @@
+Monitor de Convocações — Cidade Ocidental (GO)
+NOVA PUBLICAÇÃO ENCONTRADA NO DIÁRIO OFICIAL
+
+Identificamos uma publicação oficial relacionada ao edital/concurso que você acompanha:
+
+- Publicação / Título: ${titulo_publicacao}
+- Órgão: ${orgao}
+- Edital / Concurso: ${edital_ou_concurso}
+- Candidato(a): ${nome_candidato}
+- Cargo: ${cargo}
+- Classificação: ${classificacao}
+- Data de publicação: ${data_publicacao}
+- Edição do DOM: ${edicao_dom}
+- Prazo de apresentação: ${prazo_apresentacao}
+
+Orientações e Conteúdo da Publicação:
+${orientacoes}
+
+Link oficial da publicação: ${link_oficial}
+PDF completo do Diário Oficial: ${link_pdf_diario}

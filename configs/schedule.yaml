@@ -1,0 +1,14 @@
+timezone: America/Sao_Paulo
+
+verificacao_madrugada:
+  hora: 3
+  minuto: 0
+  cron: "0 3 * * *"
+  descricao: Verifica diariamente na madrugada as publicacoes do dia anterior no Diario Oficial de Cidade Ocidental.
+
+envio_manha:
+  hora_minima: 8
+  minuto: 0
+  cron: "0 8 * * *"
+  max_tentativas: 3
+  descricao: Dispara os alertas pendentes na fila a partir das 08h00 (horario local).

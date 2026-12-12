@@ -14,6 +14,8 @@ RUN useradd --no-create-home --shell /usr/sbin/nologin agente \
     && chown -R agente:agente /srv
 
 COPY --chown=agente:agente app ./app
+COPY --chown=agente:agente configs ./configs
+COPY --chown=agente:agente data/base_convocacoes.json ./data/base_convocacoes.json
 COPY --chown=agente:agente main.py .
 
 USER agente

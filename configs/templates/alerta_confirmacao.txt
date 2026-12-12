@@ -1,0 +1,14 @@
+Monitor de Convocações — Cidade Ocidental (GO)
+ALERTA AUTOMÁTICO CADASTRADO
+
+Olá! Seu alerta automático por e-mail foi registrado com sucesso.
+Você será notificado quando houver novas publicações relacionadas ao certame abaixo:
+
+- Código do alerta: #${alerta_id}
+- Edital / Concurso: ${edital_ou_concurso}
+- Candidato monitorado: ${nome_candidato}
+- E-mail de destino: ${email}
+
+Diário Oficial de Cidade Ocidental: ${link_dom}
+
+Aviso: este acompanhamento é auxiliar e não substitui a conferência oficial no Diário Oficial do Município.

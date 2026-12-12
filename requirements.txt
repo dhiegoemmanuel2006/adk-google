@@ -3,5 +3,7 @@ uvicorn[standard]
 python-dotenv
 httpx
 aiosqlite
+PyYAML
 pytest
 pytest-asyncio
+deepeval

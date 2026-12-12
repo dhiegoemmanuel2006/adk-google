@@ -1,0 +1,71 @@
+[
+  {
+    "edital": "Edital nº 001/2026",
+    "concurso": "Concurso Público SMEC — Professor de Educação Básica",
+    "orgao": "Secretaria Municipal de Educação e Cultura (SMEC)",
+    "data_publicacao": "2026-11-18",
+    "edicao_dom": "Edição nº 1.982",
+    "orientacoes": "Comparecer à Secretaria Municipal de Educação e Cultura (SMEC), das 08h às 17h, com documentos originais e cópias autenticadas no prazo de 10 dias úteis.",
+    "link_oficial": "https://dom.cidadeocidental.go.gov.br/",
+    "convocados": [
+      {
+        "nome": "Maria Aparecida Silva",
+        "cargo": "Professor de Educação Básica — Anos Iniciais",
+        "classificacao": "12º lugar",
+        "prazo_apresentacao": "2026-12-02"
+      },
+      {
+        "nome": "João Pedro Santos Oliveira",
+        "cargo": "Professor de Educação Básica — Matemática",
+        "classificacao": "5º lugar",
+        "prazo_apresentacao": "2026-12-02"
+      },
+      {
+        "nome": "Fernanda Costa Ribeiro",
+        "cargo": "Professor de Educação Básica — Língua Portuguesa",
+        "classificacao": "8º lugar",
+        "prazo_apresentacao": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "edital": "Edital nº 003/2026",
+    "concurso": "Processo Seletivo Simplificado SMS — Saúde",
+    "orgao": "Secretaria Municipal de Saúde (SMS)",
+    "data_publicacao": "2026-12-01",
+    "edicao_dom": "Edição nº 1.991",
+    "orientacoes": "Apresentar documentação pessoal, registro no conselho profissional e exames admissionais na Coordenação de Gestão de Pessoas da SMS em até 5 dias úteis.",
+    "link_oficial": "https://dom.cidadeocidental.go.gov.br/",
+    "convocados": [
+      {
+        "nome": "Ana Carolina Ferreira Lima",
+        "cargo": "Técnico em Enfermagem",
+        "classificacao": "3º lugar",
+        "prazo_apresentacao": "2026-12-08"
+      },
+      {
+        "nome": "Carlos Eduardo Mendes",
+        "cargo": "Agente Comunitário de Saúde",
+        "classificacao": "7º lugar",
+        "prazo_apresentacao": "2026-12-08"
+      }
+    ]
+  },
+  {
+    "edital": "Edital nº 005/2026",
+    "concurso": "Chamamento Público SMEC — Política Nacional Aldir Blanc (Ciclo 2)",
+    "orgao": "Secretaria Municipal de Educação e Cultura (SMEC)",
+    "data_publicacao": "2026-12-11",
+    "edicao_dom": "Edição nº 1.998",
+    "orientacoes": "Suplentes convocados pela Portaria nº 544/2026/SMEC devem entregar documentação de habilitação na Diretoria de Cultura em até 5 dias úteis.",
+    "link_oficial": "https://dom.cidadeocidental.go.gov.br/materias/97087",
+    "convocados": [
+      {
+        "nome": "Marcos Vinicius Almeida",
+        "cargo": "Agente Cultural — Artes Visuais",
+        "classificacao": "1º suplente",
+        "prazo_apresentacao": "2026-12-18"
+      }
+    ]
+  }
+]
