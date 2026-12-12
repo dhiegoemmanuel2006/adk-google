@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Ambiente
+.env
+.env.*
+!.env.example
+
+# ADK
+.adk/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite3
+sessions.db
+data/
+
+# Backend Go
+backend/bin/
+
+# Frontend Vue
+frontend/node_modules/
+frontend/dist/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Sistema
+.DS_Store

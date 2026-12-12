@@ -1,0 +1,7 @@
+google-adk
+uvicorn[standard]
+python-dotenv
+httpx
+aiosqlite
+pytest
+pytest-asyncio
